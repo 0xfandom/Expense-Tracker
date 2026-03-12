@@ -32,6 +32,21 @@ fn view_all(expenses : &Vec<String>){
     }
 }
 
+fn view_total(expenses: &Vec<String>) {
+    let mut total: f64 = 0.0;
+
+    for expense in expenses {
+        let parts: Vec<&str> = expense.split(':').collect();
+        if parts.len() == 2 {
+            if let Ok(amount) = parts[1].trim().parse::<f64>() {
+                total += amount;
+            }
+        }
+    }
+
+    println!("Total: ${:.2}", total);
+}
+
 fn main() {
 
     let mut expenses: Vec<String> = Vec::new();
@@ -52,7 +67,8 @@ fn main() {
          match choice.as_str() { // String ──── .as_str() ────► &str (a window into the String)
             "1" => add_expense(&mut expenses),
             "2" => view_all(&expenses),
-            "3" => println!("View total coming soon..."),
+            "3" => view_total(&expenses),
+
             "4" => {
                 println!("Goodbye!");
                 break;
