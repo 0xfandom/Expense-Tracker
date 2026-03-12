@@ -7,9 +7,35 @@ fn read_input() -> String {
     input.trim().to_string() // brand new String — ownership moves to caller
 } // input dies but the NEW String safely moves out
   
+fn add_expense(expenses : &mut Vec<String>){
+    println!("Enter description:");
+    let description = read_input();
 
+    println!("Enter amount:");
+    let amount = read_input();
+
+    let expense = format!("{}:{}", description, amount);
+    expenses.push(expense);
+
+    println!("Added !");
+}
+
+fn view_all(expenses : &Vec<String>){
+    if expenses.is_empty(){
+        println!("No Expenses yet !");
+        return;
+    }
+
+    // iter : to iterate on that vector , enumerate wraps and returns tuple with (index,value)
+    for (i,item) in expenses.iter().enumerate(){
+        println!("{}. {}" , i+1 , item);
+    }
+}
 
 fn main() {
+
+    let mut expenses: Vec<String> = Vec::new();
+
     println!("Welcome to Expense Tracker!");
     println!("----------------------------");
 
@@ -24,8 +50,8 @@ fn main() {
         let choice = read_input();
 
          match choice.as_str() { // String ──── .as_str() ────► &str (a window into the String)
-            "1" => println!("Add expense coming soon..."),
-            "2" => println!("View all coming soon..."),
+            "1" => add_expense(&mut expenses),
+            "2" => view_all(&expenses),
             "3" => println!("View total coming soon..."),
             "4" => {
                 println!("Goodbye!");
